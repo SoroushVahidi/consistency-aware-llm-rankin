@@ -528,8 +528,8 @@ and normalised into a common JSONL format.
 
 | Name | Short ID | Source | Description |
 |------|----------|--------|-------------|
-| BEIR / SciDocs | `scidocs` | [BeIR/scidocs](https://huggingface.co/BeIR/scidocs) | Citation recommendation and scientific document retrieval |
-| BEIR / FiQA-2018 | `fiqa` | [BeIR/fiqa](https://huggingface.co/BeIR/fiqa) | Financial opinion QA and retrieval |
+| BEIR / SciDocs | `scidocs` | [BeIR/scidocs](https://huggingface.co/datasets/BeIR/scidocs/tree/acebceec772628c6679d76d6cff30ad517d17f4e) | Citation recommendation and scientific document retrieval |
+| BEIR / FiQA-2018 | `fiqa` | [BeIR/fiqa](https://huggingface.co/datasets/BeIR/fiqa/tree/979c07a7cb5ccc6ca009792241fa1250b98055dd) | Financial opinion QA and retrieval |
 | HotpotQA | `hotpotqa` | [hotpot_qa](https://huggingface.co/datasets/hotpot_qa) | Multi-hop question answering over Wikipedia |
 | BRIGHT | `bright` | [xlangai/BRIGHT](https://huggingface.co/datasets/xlangai/BRIGHT) | Reasoning-intensive retrieval (may need manual download) |
 | BEIR / NFCorpus | `nfcorpus` | [BeIR/nfcorpus](https://huggingface.co/datasets/BeIR/nfcorpus) | Biomedical narrative retrieval (BEIR) |

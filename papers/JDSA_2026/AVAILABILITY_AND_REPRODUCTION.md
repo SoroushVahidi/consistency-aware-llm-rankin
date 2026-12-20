@@ -22,6 +22,8 @@ The detailed [resource and claim matrix](RESOURCE_PROVENANCE_MATRIX.md) covers o
 - [Ranking-pool nDCG outputs, revision 4d6d9d372c24e541875990923ab5569454b6b44b](https://huggingface.co/datasets/SoroushVahidi/ranking-pool-ndcg-results/tree/4d6d9d372c24e541875990923ab5569454b6b44b): 93,504 author-derived numeric measurements, 342 query identities, 66 configurations, 1,056 summary rows; CC BY 4.0 results/MIT original validation code. This separate release provides processed-output checks, not a full reconstruction of this paper.
 - [Related MWFAS metrics](https://huggingface.co/datasets/SoroushVahidi/mwfas-heuristic-metrics/tree/5b6cd5620ca0a1c9b3be5e8d996bf8e3c467e79f) and [extension](https://huggingface.co/datasets/SoroushVahidi/mwfas-benchmark-extension/tree/117cd82e5b863238377c5effe7430ce771062cf4): existing structural research lineage, not additional retrieval observations.
 
+The [EXP06 Table 4/5 release](https://huggingface.co/datasets/SoroushVahidi/mwfas-benchmark-extension/tree/33902c7cc409794a43c17fc5428cf022f440da48/releases/table45-v2-20261019) supplies `table45.tar.gz` for the EXP06 structural checks in v1.1.0. Follow `exp06/results/REPRODUCE.md` in the v1.1.0 ZIP. The extension and original ZIPs carry their own exact upstream file pins for the retrieval and source-grade replays.
+
 Every pinned resource above returns HTTP 200 without authentication; scientific revisions, card metadata and redirects are recorded in `audit/RESOURCE_ACCESS_20261026.json`. The [earlier retrieval preprint](https://doi.org/10.21203/rs.3.rs-9335700/v1) and [published ranking algorithm](https://doi.org/10.1007/s11227-026-08852-4) remain prior disclosures. No dataset DOI was established from the inspected records, and no DOI is invented.
 
 Public ranking-output check: download the pinned release files into a separate directory, keep the Hub's `.gitattributes` transport file outside that directory (it is not part of the release checksum ledger), and run `python3 validation/validate_public.py`. The unmodified validator passes with 21 release files, 20 checksummed payloads, 93,504 comparison rows and 1,056 stored means. A literal full Hub checkout fails membership because of that extra transport file; the adjustment and successful result are recorded in `audit/PUBLIC_RANKING_VALIDATION_20261026.json`. It does not recompute original nDCG from qrels/rankings or reproduce corrected35 inference.
@@ -38,7 +40,7 @@ All 12 original canonical score files and four original canonical qrel files mat
 
 The flat JDSA source archive contains the original data-free verifiers and their schema and license guide. Use the separately released packages for the numerical inputs.
 
-Document reproduction: the authoritative scientific snapshot is `53083f31a2f698ecc29ba284f8eb7d070567aefd`; use this PR's final commit for the JDSA editorial sources. Install TeX Live with pdfLaTeX, BibTeX, TikZ, algorithmicx, booktabs/tabularx, seqsplit and xurl. Run:
+To rebuild the historical public editorial source, check out [the public release source commit](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/tree/f09e808745463ee7a66714dcaa2dc5e6565cd078/papers/JDSA_2026). Its scientific snapshot is `53083f31a2f698ecc29ba284f8eb7d070567aefd`. Install TeX Live with pdfLaTeX, BibTeX, TikZ, algorithmicx, booktabs/tabularx, seqsplit and xurl. Run:
 
 ```sh
 bash papers/JDSA_2026/manuscript/build.sh
