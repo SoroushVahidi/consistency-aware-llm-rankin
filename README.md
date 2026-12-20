@@ -38,7 +38,7 @@ This manuscript is not submitted to or accepted by JDSA, and final author
 approval is not claimed. Submission readiness remains **NOT_READY**: rights,
 reviewer access, related-version verification and withdrawal requirements remain
 open in the [readiness record](papers/JDSA_2026/READINESS_RESOLUTION.md).
-The private reviewer extension is not cleared for distribution.
+The public numerical replays are available from [v1.1.0](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.1.0) and [v1.2.0](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.2.0). The [replay guide](papers/JDSA_2026/AVAILABILITY_AND_REPRODUCTION.md#public-replay) maps each result to its command. The v1.2.0 addendum scores committed rankings. Use the separate [historical optimum verifier](papers/JDSA_2026/reproducibility/) to check minimum costs and completeness for the 167-family comparison.
 
 [Editable manuscript and supplement sources](papers/JDSA_2026/manuscript/README.md)
 · [Integration and PDF-retention record](papers/JDSA_2026/MAIN_INTEGRATION.md)
