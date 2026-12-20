@@ -16,6 +16,8 @@ Download the ZIPs and their SHA-256 files as directed by the [v1.2.0 release ins
 
 The detailed [resource and claim matrix](RESOURCE_PROVENANCE_MATRIX.md) covers original/converted datasets, original and adapted code, models, derived outputs, source versions, access evidence, all central tables/figures and reconstruction limits. [Permissions](PERMISSIONS_AND_RESOURCE_RIGHTS.md) distinguishes verified notices from pending source/provider applicability. The copy-ready manuscript declaration and Online Resource 1 follow these limits.
 
+The [eight-pool blinded feasibility replay](reproducibility/c1-feasibility/) reconstructs the observed R1 C1 graph endpoints and three explicitly hypothetical completions from a text-free numerical projection. It reports the frozen observed verdict separately from the missing-row sensitivity.
+
 ## Pinned datasets
 
 - [Consistency-Aware Judgments v1, scientific revision f9317638ca1cc422661f704168335576d36ca995](https://huggingface.co/datasets/SoroushVahidi/consistency-aware-judgments/tree/f9317638ca1cc422661f704168335576d36ca995): four heterogeneous record classes, 56,332 records; author Soroush Vahidi; recorded CC BY-SA 4.0 in the pinned card/CFF. Not a query count or complete current experiment input. Excludes FiQA, Cohere, source text and October prospective responses.
