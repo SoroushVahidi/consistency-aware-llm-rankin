@@ -27,6 +27,11 @@ diff -u EXPECTED.json observed.json
 
 [What this replay verifies](papers/JDSA_2026/AVAILABILITY_AND_REPRODUCTION.md#numerical-addendum) · [Independent optimum certificate](papers/JDSA_2026/AVAILABILITY_AND_REPRODUCTION.md#historical-optimum-certificate)
 
+## Repository layout
+
+- [Implementation](src/consistency_ranker/) · [Experiment entry points](scripts/) · [Experiment documentation](docs/EXPERIMENTS.md).
+- [Journal-revision evidence](papers/JDSA_2026/reproducibility/) · [Versioned numerical releases](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases).
+
 ## Related work and repository documentation
 
 - [Earlier Research Square preprint](https://doi.org/10.21203/rs.3.rs-9335700/v1) · [Published acyclic ranking algorithm](https://doi.org/10.1007/s11227-026-08852-4).

@@ -4,15 +4,16 @@ Use this guide to choose a result, locate the versioned inputs, and verify the e
 
 ## Public replay
 
-| Finding and study population | Versioned artifact and replay | Expected output |
+| Result | Code and data | Expected |
 |---|---|---|
-| Relevance-grade preservation in the 213-query historical cohort | [v1.1.0 original package](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.1.0) · [Graph and profile commands](#historical-213-query-decomposition) | 639 rankings, 426 branch records. Grade sequence unchanged on 74/111 changed greedy and 74/99 changed exact orders in judged-positive pools. |
-| Complete optimum enumeration on six diagnostic graphs | [v1.1.0 original package](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.1.0) · [Run the optimum envelope](#six-graph-enumeration) | 241,920 orders, six verified minimum costs and eight distinct optima. |
-| Grade preservation in fully assessed pools and utility differences between equal-cost witnesses | [v1.2.0 verification extension](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/download/jdsa-reproducibility-v1.2.0/JDSA-reproducibility-phase26-extension.zip) · [Run the assessed-pool checks](#assessed-pools-and-equal-cost-witnesses) | 19/30 changed top-ten orders preserved every recorded grade. Scores differed on 15/51 equal-cost witness comparisons. |
-| Complete optimum families for 167 historical weighted graphs | [Pinned optimum certificate](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/tree/e68a68024b8f31bc4cf5a980601758174306eea5/papers/JDSA_2026/reproducibility) · [Run the certificate](#historical-optimum-certificate) | 167 matched minimum costs, 1,499 optimal deletion sets and 167 matching archived ranking signatures under fixed extraction. |
-| Historical selection bounds, 167-family ranking scores and recorded model checks | [v1.2.0 numerical addendum](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/download/jdsa-reproducibility-v1.2.0/JDSA-numerical-replay-addendum.zip) · [Run the scoring replay](#numerical-addendum) | Byte-for-byte match to `EXPECTED.json`, including 7 gains, 9 harms and 151 ties for peer agreement versus lexical selection. |
-| Eight-pool blinded feasibility pilot and missing-reply sensitivity | [Pinned C1 replay](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/tree/252d7a8740d23ca7115f0c1910155a210454d4d6/papers/JDSA_2026/reproducibility/c1-feasibility) · [Run the pilot replay](#blinded-feasibility-pilot) | Observed verdict inconclusive with 7/8 complete pools. Every valid hypothetical completion yields 8/8 complete pools, zero reciprocal cycles and zero repair-induced movement. |
-| Corrected canonical inference on the score-derived comparisons | [v1.1.0 original package](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.1.0) · [Run the canonical inference](#canonical-inference-and-supporting-results) | 35 corrected comparisons and zero Holm rejections. |
+| 213 historical queries | [v1.1.0](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.1.0) · [Profiles](#historical-213-query-decomposition) | 639 ranks, 426 branches. Grade sequence unchanged for 74/111 greedy and 74/99 exact eligible changes. |
+| Six diagnostic graphs | [v1.1.0](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.1.0) · [Envelope](#six-graph-enumeration) | 241,920 orders, six minimum costs, eight optima. |
+| Fully assessed pools | [v1.2.0 extension](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/download/jdsa-reproducibility-v1.2.0/JDSA-reproducibility-phase26-extension.zip) · [Pools and witnesses](#assessed-pools-and-equal-cost-witnesses) | 19/30 top-ten grade ties and 15/51 witness score differences. |
+| 167 weighted graphs | [Pinned code](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/tree/e68a68024b8f31bc4cf5a980601758174306eea5/papers/JDSA_2026/reproducibility) · [Certificate](#historical-optimum-certificate) | 167 minimum costs, 1,499 optima and 167 rank signatures. |
+| Historical bounds, ranking scores and model checks | [v1.2.0 addendum](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/download/jdsa-reproducibility-v1.2.0/JDSA-numerical-replay-addendum.zip) · [Scoring](#numerical-addendum) | Exact output match. Peer over lexical on 167 families: 7 gains, 9 harms, 151 ties. |
+| C1, eight pools | [Pinned code](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/tree/252d7a8740d23ca7115f0c1910155a210454d4d6/papers/JDSA_2026/reproducibility/c1-feasibility) · [Pilot](#blinded-feasibility-pilot) | Observed inconclusive (7/8 complete). Each hypothetical completion: 8/8, no cycles or moves. |
+| C7, 100 nonunique families | [Code and projection](reproducibility/c7-ordinal-support/) · [Paired replay](#ordinal-support-at-fixed-cost) | 33 repair and rank changes. Over lexical: 5 gains, 6 harms, 89 ties. |
+| Canonical score-derived comparisons | [v1.1.0](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.1.0) · [Inference](#canonical-inference-and-supporting-results) | 35 corrected comparisons, zero Holm rejections. |
 
 ### What can be regenerated
 
@@ -90,6 +91,18 @@ python -s replay.py projection.json > observed.json
 diff -u EXPECTED.json observed.json
 ```
 
+### Ordinal support at fixed cost
+
+From the [C7 numerical companion](reproducibility/c7-ordinal-support/), check the files and replay the paired estimates for the 100-family primary and 98-family sensitivity:
+
+```sh
+sha256sum -c SHA256SUMS
+python3.12 -I replay.py projection.json > observed.json
+diff -u EXPECTED.json observed.json
+```
+
+The replay starts from ordinal support penalties, committed ranking-change indicators and derived scores. The raw receipt and benchmark replay was verified privately.
+
 ### Canonical inference and supporting results
 
 Install the original package's pinned dependencies, then run the following from `original/measurements/`.
@@ -101,6 +114,12 @@ python3.12 code/verify_canonical.py --package . --output ../checks/canonical-inf
 The original ZIP's README gives the source-grade, TREC, LETOR and native-human commands. For the EXP06 structural check, follow `exp06/results/REPRODUCE.md` in that ZIP and use the [pinned Table 4/5 bundle](https://huggingface.co/datasets/SoroushVahidi/mwfas-benchmark-extension/tree/33902c7cc409794a43c17fc5428cf022f440da48/releases/table45-v2-20261019).
 
 ## Pinned datasets
+
+Use the current cards for explanations and loading examples, then follow the exact research pins below for the files cited by the paper.
+
+- [Judgment card](https://huggingface.co/datasets/SoroushVahidi/consistency-aware-judgments) · [Ranking-output card](https://huggingface.co/datasets/SoroushVahidi/ranking-pool-ndcg-results).
+- [MWFAS metrics card](https://huggingface.co/datasets/SoroushVahidi/mwfas-heuristic-metrics) · [Benchmark-extension card](https://huggingface.co/datasets/SoroushVahidi/mwfas-benchmark-extension).
+
 
 - [Consistency-Aware Judgments v1, scientific revision f9317638ca1cc422661f704168335576d36ca995](https://huggingface.co/datasets/SoroushVahidi/consistency-aware-judgments/tree/f9317638ca1cc422661f704168335576d36ca995): four heterogeneous record classes, 56,332 records; author Soroush Vahidi; recorded CC BY-SA 4.0 in the pinned card/CFF. Not a query count or complete current experiment input. Excludes FiQA, Cohere, source text and October prospective responses.
 - [Ranking-pool nDCG outputs, revision 4d6d9d372c24e541875990923ab5569454b6b44b](https://huggingface.co/datasets/SoroushVahidi/ranking-pool-ndcg-results/tree/4d6d9d372c24e541875990923ab5569454b6b44b): 93,504 author-derived numeric measurements, 342 query identities, 66 configurations, 1,056 summary rows; CC BY 4.0 results/MIT original validation code. This separate release provides processed-output checks, not a full reconstruction of this paper.
