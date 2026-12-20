@@ -4,16 +4,16 @@ Use this guide to choose a result, locate the versioned inputs, and verify the e
 
 ## Public replay
 
-| Result | Code and data | Expected |
-|---|---|---|
-| 213 historical queries | [v1.1.0](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.1.0) · [Profiles](#historical-213-query-decomposition) | 639 ranks, 426 branches. Grade sequence unchanged for 74/111 greedy and 74/99 exact eligible changes. |
-| Six diagnostic graphs | [v1.1.0](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.1.0) · [Envelope](#six-graph-enumeration) | 241,920 orders, six minimum costs, eight optima. |
-| Fully assessed pools | [v1.2.0 extension](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/download/jdsa-reproducibility-v1.2.0/JDSA-reproducibility-phase26-extension.zip) · [Pools and witnesses](#assessed-pools-and-equal-cost-witnesses) | 19/30 top-ten grade ties and 15/51 witness score differences. |
-| 167 weighted graphs | [Pinned code](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/tree/e68a68024b8f31bc4cf5a980601758174306eea5/papers/JDSA_2026/reproducibility) · [Certificate](#historical-optimum-certificate) | 167 minimum costs, 1,499 optima and 167 rank signatures. |
-| Historical bounds, ranking scores and model checks | [v1.2.0 addendum](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/download/jdsa-reproducibility-v1.2.0/JDSA-numerical-replay-addendum.zip) · [Scoring](#numerical-addendum) | Exact output match. Peer over lexical on 167 families: 7 gains, 9 harms, 151 ties. |
-| C1, eight pools | [Pinned code](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/tree/252d7a8740d23ca7115f0c1910155a210454d4d6/papers/JDSA_2026/reproducibility/c1-feasibility) · [Pilot](#blinded-feasibility-pilot) | Observed inconclusive (7/8 complete). Each hypothetical completion: 8/8, no cycles or moves. |
-| C7, 100 nonunique families | [Code and projection](reproducibility/c7-ordinal-support/) · [Paired replay](#ordinal-support-at-fixed-cost) | 33 repair and rank changes. Over lexical: 5 gains, 6 harms, 89 ties. |
-| Canonical score-derived comparisons | [v1.1.0](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.1.0) · [Inference](#canonical-inference-and-supporting-results) | 35 corrected comparisons, zero Holm rejections. |
+| Result | Replay and expected output |
+|---|---|
+| 213 historical queries | [v1.1.0](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.1.0) · [Profiles](#historical-213-query-decomposition). 639 ranks, 426 branches. Grade sequence unchanged for 74/111 greedy and 74/99 exact eligible changes. |
+| Six diagnostic graphs | [v1.1.0](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.1.0) · [Envelope](#six-graph-enumeration). 241,920 orders, six minimum costs, eight optima. |
+| Fully assessed pools | [v1.2.0 extension](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/download/jdsa-reproducibility-v1.2.0/JDSA-reproducibility-phase26-extension.zip) · [Pools and witnesses](#assessed-pools-and-equal-cost-witnesses). 19/30 top-ten grade ties and 15/51 witness score differences. |
+| 167 weighted graphs | [Pinned code](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/tree/e68a68024b8f31bc4cf5a980601758174306eea5/papers/JDSA_2026/reproducibility) · [Certificate](#historical-optimum-certificate). 167 minimum costs, 1,499 optima and 167 rank signatures. |
+| Historical bounds, ranking scores and model checks | [v1.2.0 addendum](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/download/jdsa-reproducibility-v1.2.0/JDSA-numerical-replay-addendum.zip) · [Scoring](#numerical-addendum). Exact output match. Peer over lexical on 167 families: 7 gains, 9 harms, 151 ties. |
+| C1, eight pools | [Pinned code](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/tree/252d7a8740d23ca7115f0c1910155a210454d4d6/papers/JDSA_2026/reproducibility/c1-feasibility) · [Pilot](#blinded-feasibility-pilot). Observed inconclusive (7/8 complete). Each hypothetical completion: 8/8, no cycles or moves. |
+| C7, 100 nonunique families | [Code and projection](reproducibility/c7-ordinal-support/) · [Paired replay](#ordinal-support-at-fixed-cost). 33 repair and rank changes. Over lexical: 5 gains, 6 harms, 89 ties. |
+| Canonical score-derived comparisons | [v1.1.0](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.1.0) · [Inference](#canonical-inference-and-supporting-results). 35 corrected comparisons, zero Holm rejections. |
 
 ### What can be regenerated
 
