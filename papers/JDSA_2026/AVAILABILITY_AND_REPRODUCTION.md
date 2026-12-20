@@ -1,22 +1,104 @@
-# Availability and reproduction boundaries
+# Data availability and reproduction
 
-The project code and the two numerical releases are public. Their bundled notices describe the terms of the published components. The private source archives and provider records remain in the research archive. [Project repository](https://github.com/SoroushVahidi/consistency-aware-llm-rankin)
+Use this guide to choose a result, locate the versioned inputs, and verify the expected output. Public replays require no model-provider credentials. Record notices, component licenses, and source restrictions are in the packages and in the [resource and claim matrix](RESOURCE_PROVENANCE_MATRIX.md).
 
 ## Public replay
 
-Download the ZIPs and their SHA-256 files as directed by the [v1.2.0 release instructions](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.2.0). The commands below assume Python 3.12 and verified extractions into `original/`, `extension/`, and `addendum/`. Create the original output directory with `mkdir -p original/checks`.
+| Finding and study population | Versioned artifact and replay | Expected output |
+|---|---|---|
+| Relevance-grade preservation in the 213-query historical cohort | [v1.1.0 original package](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.1.0) · [Graph and profile commands](#historical-213-query-decomposition) | 639 rankings, 426 branch records. Grade sequence unchanged on 74/111 changed greedy and 74/99 changed exact orders in judged-positive pools. |
+| Complete optimum enumeration on six diagnostic graphs | [v1.1.0 original package](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.1.0) · [Run the optimum envelope](#six-graph-enumeration) | 241,920 orders, six verified minimum costs and eight distinct optima. |
+| Grade preservation in fully assessed pools and utility differences between equal-cost witnesses | [v1.2.0 verification extension](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/download/jdsa-reproducibility-v1.2.0/JDSA-reproducibility-phase26-extension.zip) · [Run the assessed-pool checks](#assessed-pools-and-equal-cost-witnesses) | 19/30 changed top-ten orders preserved every recorded grade. Scores differed on 15/51 equal-cost witness comparisons. |
+| Complete optimum families for 167 historical weighted graphs | [Pinned optimum certificate](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/tree/e68a68024b8f31bc4cf5a980601758174306eea5/papers/JDSA_2026/reproducibility) · [Run the certificate](#historical-optimum-certificate) | 167 matched minimum costs, 1,499 optimal deletion sets and 167 matching archived ranking signatures under fixed extraction. |
+| Historical selection bounds, 167-family ranking scores and recorded model checks | [v1.2.0 numerical addendum](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/download/jdsa-reproducibility-v1.2.0/JDSA-numerical-replay-addendum.zip) · [Run the scoring replay](#numerical-addendum) | Byte-for-byte match to `EXPECTED.json`, including 7 gains, 9 harms and 151 ties for peer agreement versus lexical selection. |
+| Eight-pool blinded feasibility pilot and missing-reply sensitivity | [Pinned C1 replay](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/tree/252d7a8740d23ca7115f0c1910155a210454d4d6/papers/JDSA_2026/reproducibility/c1-feasibility) · [Run the pilot replay](#blinded-feasibility-pilot) | Observed verdict inconclusive with 7/8 complete pools. Every valid hypothetical completion yields 8/8 complete pools, zero reciprocal cycles and zero repair-induced movement. |
+| Corrected canonical inference on the score-derived comparisons | [v1.1.0 original package](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.1.0) · [Run the canonical inference](#canonical-inference-and-supporting-results) | 35 corrected comparisons and zero Holm rejections. |
 
-| Result | Command and input |
-|---|---|
-| Original 213-query graphs, 639 rankings, 426 branch records and six-graph all-optima check | In `original/`, run `python3.12 -I historical/assemble.py historical/components checks/assembled`, then `python3.12 -I historical/verify_graph_replay.py --output checks/graphs`. Run `python3.12 -I historical/verify_relevance_profiles.py --input checks/assembled/attribution/numeric_inputs.json --reference checks/assembled/attribution/references.json --output checks/profiles` and `python3.12 -I historical/verify_optimum_envelope.py --input checks/assembled/envelope/numeric_inputs.json --reference checks/assembled/envelope/reference_results.json --output checks/optima`. [v1.1.0](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.1.0) |
-| Canonical 35 corrected comparisons and supporting evaluations | In `original/measurements/`, run `python3.12 code/verify_canonical.py --package . --output ../checks/canonical-inference` with the original ZIP’s pinned dependencies. Its README gives the separate pinned source-grade, TREC, LETOR, native-human and EXP06 commands. [v1.1.0](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.1.0) |
-| Assessed archive, 51 equal-cost witness comparisons, historical sensitivity, standard TREC and power | Use the extension’s pinned dependencies. In `extension/`, run `python acquire.py work/external-source` and `python external.py work/external-source work/external-results`. Use the release instructions for source-grade acquisition and `historical.py`, `standard_trec.py`, `bounds.py` and `power.py`. [v1.2.0 verification extension](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.2.0) |
-| Later historical sensitivity, the 167-family numerical comparison and completed model assessments | In `addendum/`, run `python3.12 -I replay.py > observed.json` and `diff -u EXPECTED.json observed.json`. This scores committed rankings and previously recorded A/B/N decisions. Its replay alone does not independently certify the cost or completeness of the archived deletion sets. [v1.2.0 numerical addendum](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.2.0) |
-| Independent certification of the 167 historical families | Run `python3.12 -I verify_historical_optima.py JDSA-reproducibility-v1.1.0.zip JDSA-numerical-replay-addendum.zip` with the companion’s mask file beside the script. This verifies feasibility, minimum costs and complete sets of 1,499 optima, and links generated orders to the addendum. [Certificate companion](reproducibility/) |
+### What can be regenerated
 
-The detailed [resource and claim matrix](RESOURCE_PROVENANCE_MATRIX.md) covers original/converted datasets, original and adapted code, models, derived outputs, source versions, access evidence, all central tables/figures and reconstruction limits. [Permissions](PERMISSIONS_AND_RESOURCE_RIGHTS.md) distinguishes verified notices from pending source/provider applicability. The copy-ready manuscript declaration and Online Resource 1 follow these limits.
+The public numerical inputs let you rebuild graph and ranking stages, independently prove costs and optimum sets for the stated cohorts, and recalculate grades, metrics, bounds and reported statistics. The assessed-pool replay also downloads pinned upstream inputs. The numerical addendum scores committed orders and replays recorded A/B/N labels. The blinded feasibility check starts from recorded labels and evaluates the three hypothetical completions separately. Regenerating provider judgments and refitting the historical peer-agreement rule require private inputs. The certificate tests whether the published peer-selected ranking signatures are attainable by certified optima.
 
-The [eight-pool blinded feasibility replay](reproducibility/c1-feasibility/) reconstructs the observed R1 C1 graph endpoints and three explicitly hypothetical completions from a text-free numerical projection. It reports the frozen observed verdict separately from the missing-row sensitivity.
+### Prepare the release files
+
+Use Python 3.12. Follow the [v1.2.0 download and checksum instructions](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.2.0) to fetch the ZIPs required for your chosen result. The commands below assume those checks pass and use the extraction directories `original/`, `extension/`, and `addendum/`.
+
+### Historical 213-query decomposition
+
+From `original/`:
+
+```sh
+mkdir -p checks
+python3.12 -I historical/assemble.py historical/components checks/assembled
+python3.12 -I historical/verify_graph_replay.py --output checks/graphs
+python3.12 -I historical/verify_relevance_profiles.py \
+  --input checks/assembled/attribution/numeric_inputs.json \
+  --reference checks/assembled/attribution/references.json --output checks/profiles
+```
+
+### Six-graph enumeration
+
+From `original/`, after the assembly step above:
+
+```sh
+python3.12 -I historical/verify_optimum_envelope.py \
+  --input checks/assembled/envelope/numeric_inputs.json \
+  --reference checks/assembled/envelope/reference_results.json --output checks/optima
+```
+
+### Assessed pools and equal-cost witnesses
+
+From `extension/`, with the pinned Linux x86-64 dependencies:
+
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install --only-binary=:all: --require-hashes -r requirements-linux-x86_64-py312.txt
+python acquire.py work/external-source
+python external.py work/external-source work/external-results
+```
+
+Acquisition needs about 187 MB of public inputs. The [release instructions](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/releases/tag/jdsa-reproducibility-v1.2.0) also give exact commands for the source grades, historical sensitivity, standard TREC, bounds and power.
+
+### Historical optimum certificate
+
+Use the verifier and its mask file from the pinned companion in the table. Put both verified ZIPs beside them.
+
+```sh
+python3.12 -I verify_historical_optima.py \
+  JDSA-reproducibility-v1.1.0.zip JDSA-numerical-replay-addendum.zip
+```
+
+### Numerical addendum
+
+From `addendum/`:
+
+```sh
+python3.12 -I replay.py > observed.json
+diff -u EXPECTED.json observed.json
+```
+
+### Blinded feasibility pilot
+
+From the pinned C1 companion directory:
+
+```sh
+sha256sum -c SHA256SUMS
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -s replay.py projection.json > observed.json
+diff -u EXPECTED.json observed.json
+```
+
+### Canonical inference and supporting results
+
+Install the original package's pinned dependencies, then run the following from `original/measurements/`.
+
+```sh
+python3.12 code/verify_canonical.py --package . --output ../checks/canonical-inference
+```
+
+The original ZIP's README gives the source-grade, TREC, LETOR and native-human commands. For the EXP06 structural check, follow `exp06/results/REPRODUCE.md` in that ZIP and use the [pinned Table 4/5 bundle](https://huggingface.co/datasets/SoroushVahidi/mwfas-benchmark-extension/tree/33902c7cc409794a43c17fc5428cf022f440da48/releases/table45-v2-20261019).
 
 ## Pinned datasets
 
@@ -42,12 +124,10 @@ All 12 original canonical score files and four original canonical qrel files mat
 
 The flat JDSA source archive contains the original data-free verifiers and their schema and license guide. Use the separately released packages for the numerical inputs.
 
-To rebuild the historical public editorial source, check out [the public release source commit](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/tree/f09e808745463ee7a66714dcaa2dc5e6565cd078/papers/JDSA_2026). Its scientific snapshot is `53083f31a2f698ecc29ba284f8eb7d070567aefd`. Install TeX Live with pdfLaTeX, BibTeX, TikZ, algorithmicx, booktabs/tabularx, seqsplit and xurl. Run:
+For the historical public source build, check out [the public release source commit](https://github.com/SoroushVahidi/consistency-aware-llm-rankin/tree/f09e808745463ee7a66714dcaa2dc5e6565cd078/papers/JDSA_2026). Its scientific snapshot is `53083f31a2f698ecc29ba284f8eb7d070567aefd`. Install TeX Live with pdfLaTeX, BibTeX, TikZ, algorithmicx, booktabs/tabularx, seqsplit and xurl. Run:
 
 ```sh
 bash papers/JDSA_2026/manuscript/build.sh
-python papers/JDSA_2026/scripts/package_sources.py
-python papers/JDSA_2026/scripts/validate_package.py
 ```
 
 The source archive's `build.sh` produces equivalent identified and anonymous PDFs after extraction. Packaging editorial artifacts requires the separately prepared ignored `editorial/` files; ordinary manuscript builds and validation do not require experiment inputs. Full code installation (`pip install -e '.[exact]'`) is unnecessary for document or reviewer checks. Historical `docs/REPRODUCTION_CANONICAL.md` describes a narrower score-derived program and does not override the corrected estimand or current input-access limits.
