@@ -1,4 +1,4 @@
-# Preference-Graph Repair and Retrieval Effectiveness
+# Preference-Graph Repair and Retrieval Effectiveness: An Empirical Decomposition
 
 When search rankers or language models compare documents in pairs, their preferences can form cycles: A beats B, B beats C, and C beats A. This study removes edges to break those cycles, then measures whether the repaired ranking changes the relevance of the results a reader sees.
 
@@ -7,6 +7,8 @@ When search rankers or language models compare documents in pairs, their prefere
 - **Read the study.** [Research Square preprint](https://doi.org/10.21203/rs.3.rs-11518675/v1) · [Public research PDF](LATEST_MANUSCRIPT.pdf) · [Editable public sources](papers/JDSA_2026/manuscript/README.md).
 - **Reproduce a finding.** [Choose a result and its replay command](papers/JDSA_2026/AVAILABILITY_AND_REPRODUCTION.md#public-replay).
 - **Find the data.** [Versioned research datasets and their uses](papers/JDSA_2026/AVAILABILITY_AND_REPRODUCTION.md#pinned-datasets).
+
+The preprint and the repository PDF are public research versions by Soroush Vahidi. The filename `LATEST_MANUSCRIPT.pdf` refers to the repository copy. The current journal revision is private. The versioned releases below provide the numerical evidence cited in the revision.
 
 ## Quick replay
 
